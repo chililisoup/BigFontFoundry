@@ -2,8 +2,8 @@ let symbols_mode = document.querySelector('#symbols_mode').checked;
 let order = [
     'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     'abcdefghijklmnopqrstuvwxyz',
-    '`1234567890-=[],./\\;\'',
-    '~!@#$%^&*()_+{}<>?|:"'
+    '`1234567890-=[],./\\;\'£',
+    '~!@#$%^&*()_+{}<>?|:"€'
 ];
 let characterWidth = Number(document.querySelector('#width').value);
 let characterHeight = Number(document.querySelector('#height').value);
