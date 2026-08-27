@@ -304,6 +304,8 @@ function isHalfSize(cx) {
 function fillCharPixel(x, y) {
     const char = getHotelRoomNumberAt(x, y);
     if (!char) return;
+    if (!symbols_mode && getCharFromHotelRoomNumber(char) == null)
+        return;
 
     let charPixels = chars[char] ?? createEmptyChar();
     const [cx, cy] = getCharPoint(x, y);
