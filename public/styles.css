@@ -9,6 +9,7 @@
 
   --shadow: rgb(from var(--crust) r g b / 50%);
 
+  --mantle-filter: brightness(0) saturate(100%) invert(11%) sepia(33%) saturate(579%) hue-rotate(196deg) brightness(94%) contrast(97%);
   --text-filter: brightness(0) saturate(100%) invert(83%) sepia(14%) saturate(539%) hue-rotate(193deg) brightness(101%) contrast(92%);
 }
 
@@ -23,13 +24,6 @@ html, body {
   color: var(--text);
 }
 
-header, #preview_container {
-  margin: 16px;
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px var(--shadow);
-}
-
 header {
   position: sticky;
   top: 16px;
@@ -39,15 +33,30 @@ header {
   background-color: var(--crust);
 }
 
+header, #preview_container {
+  margin: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px var(--shadow);
+}
+
 #preview_container {
   border-bottom: 4px solid var(--lavender);
   background-color: var(--mantle);
+}
+
+#preview_container.inverted {
+  background-color: var(--text);
 }
 
 canvas {
   image-rendering: pixelated;
   filter: var(--text-filter);
   width: 100%;
+}
+
+#preview_container.inverted canvas {
+  filter: var(--mantle-filter);
 }
 
 #hovered_info {

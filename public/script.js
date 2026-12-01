@@ -14,7 +14,7 @@ const hoveredHighlight = document.querySelector('#hovered_highlight');
 
 let chars = {};
 let font = false;
-let name = 'My Cool Font';
+let font_name = 'My Cool Font';
 let snake_name = 'my_cool_font';
 
 let imageData = false;
@@ -26,8 +26,8 @@ const needsEscapeRegex = /\\|"/;
 document.querySelector('#upload').addEventListener('change', e => {
     if (!e.target.files) return;
     
-    name = e.target.files[0].name.replace(/\.[^/.]+$/, '');
-    snake_name = name.toLowerCase().replaceAll(' ', '_');
+    font_name = e.target.files[0].name.replace(/\.[^/.]+$/, '');
+    snake_name = font_name.toLowerCase().replaceAll(' ', '_');
     loadImage(URL.createObjectURL(e.target.files[0]));
 
     e.target.value = '';
@@ -65,6 +65,10 @@ document.querySelector('#height').addEventListener('change', e => {
         characterHeight = height;
         processFont();
     }
+});
+
+document.querySelector('#invert_preview').addEventListener('change', e => {
+    document.querySelector('#preview_container').classList = e.target.checked ? 'inverted' : '';
 });
 
 document.addEventListener('mousemove', e => {
@@ -177,7 +181,7 @@ function processFont() {
         symbols[snake_name] = Object.values(processedChars)[0];
 
         font = {
-            name: name,
+            name: font_name,
             symbols: symbols
         };
 
@@ -185,7 +189,7 @@ function processFont() {
     }
 
     font = {
-        name: name,
+        name: font_name,
         height: characterHeight,
         characterSeparator: '',
         [symbols_mode ? 'symbols' : 'characters']: processedChars
